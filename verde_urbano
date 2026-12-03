@@ -1,0 +1,27 @@
+
+# VerdeUrbano 🌱
+
+Sistema de gestión de servicios de jardinería.
+
+## Proyecto
+- Asignatura: DSY1102 - Programación Orientada a Objetos
+- Evaluación: Examen Final Transversal
+- Caso: 19 - VerdeUrbano
+- Variantes asignadas: R2 e I2
+
+## Tecnologías
+- Java 21
+- JavaFX
+- Maven
+- MySQL
+- JDBC
+- Git y GitHub
+
+## Funcionalidades
+- Registrar solicitudes de Poda y Riego
+- Listar y buscar solicitudes
+- Editar y eliminar solicitudes
+- Calcular el valor de los servicios
+- Guardar información en MySQL
+- Limitar a 5 solicitudes por solicitante
+- Diferenciar visualmente las solicitudes según su estado
