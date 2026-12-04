@@ -1,70 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.AnchorPane?>
-<AnchorPane prefWidth="1020.0" prefHeight="750.0"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.verdeurbano.controller.MainController"
-            style="-fx-background-color: #F4F9F4;">
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" prefWidth="520.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.verdeurbano.controller.FormularioController"
+      style="-fx-background-color: #F4F9F4;">
+    <padding>
+        <Insets top="18" right="24" bottom="18" left="24" />
+    </padding>
     <children>
-        <Label text="VerdeUrbano | Gestión de solicitudes" layoutX="28" layoutY="18"
-               style="-fx-text-fill:#1F5130;-fx-font-weight:bold;-fx-font-size:23px;" />
-        <Label text="Servicios de jardinería · Poda y Riego · Registro y cálculo de valor"
-               layoutX="29" layoutY="55" style="-fx-text-fill:#4F7A5C;-fx-font-size:13px;" />
-        <Separator layoutX="28" layoutY="87" prefWidth="960" />
+        <Label fx:id="lblTitulo" text="Nueva solicitud"
+               style="-fx-text-fill:#1F5130;-fx-font-weight:bold;-fx-font-size:20px;" />
 
-        <Label text="Tipo de servicio" layoutX="28" layoutY="107" />
-        <ComboBox fx:id="cmbTipo" layoutX="28" layoutY="128" prefWidth="300" />
-        <Label text="Código" layoutX="354" layoutY="107" />
-        <TextField fx:id="txtCodigo" layoutX="354" layoutY="128" prefWidth="270" promptText="PO-003 / RI-003" />
-        <Label text="Cliente" layoutX="650" layoutY="107" />
-        <TextField fx:id="txtCliente" layoutX="650" layoutY="128" prefWidth="338" />
+        <GridPane hgap="12" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50" />
+                <ColumnConstraints percentWidth="50" />
+            </columnConstraints>
+            <children>
+                <Label text="Código de solicitud" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtCodigo" promptText="JAR-0001" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Label text="Tipo de servicio" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            </children>
+        </GridPane>
 
-        <Label text="Fecha de solicitud" layoutX="28" layoutY="178" />
-        <DatePicker fx:id="dpFecha" layoutX="28" layoutY="199" prefWidth="300" />
-        <Label text="Dirección" layoutX="354" layoutY="178" />
-        <TextField fx:id="txtDireccion" layoutX="354" layoutY="199" prefWidth="634" promptText="Calle, número y comuna" />
+        <Separator />
+        <Label text="Solicitante" style="-fx-font-weight:bold;-fx-text-fill:#1F5130;" />
+        <GridPane hgap="12" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="30" />
+                <ColumnConstraints percentWidth="35" />
+                <ColumnConstraints percentWidth="35" />
+            </columnConstraints>
+            <children>
+                <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtSolCodigo" promptText="SOL-001" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Label text="Nombre" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <TextField fx:id="txtSolNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Correo" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <TextField fx:id="txtSolCorreo" promptText="nombre@correo.cl" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            </children>
+        </GridPane>
 
-        <Label fx:id="lblCantidad" text="N° de árboles" layoutX="28" layoutY="249" />
-        <TextField fx:id="txtCantidad" layoutX="28" layoutY="270" prefWidth="300" promptText="3" />
-        <Label fx:id="lblFactor" text="Altura promedio (m)" layoutX="354" layoutY="249" />
-        <TextField fx:id="txtFactor" layoutX="354" layoutY="270" prefWidth="270" promptText="2.5" />
-        <Label text="Estado" layoutX="650" layoutY="249" />
-        <ComboBox fx:id="cmbEstado" layoutX="650" layoutY="270" prefWidth="338" />
+        <Separator />
+        <Label text="Descripción" />
+        <TextArea fx:id="txtDescripcion" prefRowCount="3" wrapText="true" />
+        <Label text="Cantidad de visitas" />
+        <TextField fx:id="txtVisitas" maxWidth="150" promptText="1" />
 
-        <Label text="Valor calculado:" layoutX="28" layoutY="326"
-               style="-fx-font-size:14px;-fx-text-fill:#1F5130;" />
-        <Label fx:id="lblValor" text="\$0" layoutX="150" layoutY="320"
-               style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#2E7D46;" />
+        <VBox fx:id="boxPoda" spacing="8" visible="false" managed="false">
+            <children>
+                <Label text="Datos de la poda" style="-fx-font-weight:bold;-fx-text-fill:#1F5130;" />
+                <HBox spacing="12">
+                    <children>
+                        <VBox spacing="4">
+                            <children>
+                                <Label text="Cantidad de plantas" />
+                                <TextField fx:id="txtPlantas" prefWidth="200" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="4">
+                            <children>
+                                <Label text="Altura" />
+                                <ComboBox fx:id="cmbAltura" prefWidth="200" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
 
-        <Button text="Calcular valor" layoutX="28" layoutY="364"
-                prefWidth="170" prefHeight="37" onAction="#onCalcular" />
-        <Button text="Registrar" layoutX="213" layoutY="364"
-                prefWidth="170" prefHeight="37" onAction="#onGuardar"
-                style="-fx-background-color:#2E7D46;-fx-text-fill:white;-fx-font-weight:bold;" />
-        <Button text="Cambiar estado" layoutX="398" layoutY="364"
-                prefWidth="170" prefHeight="37" onAction="#onCambiarEstado" />
-        <Button text="Eliminar seleccionada" layoutX="583" layoutY="364"
-                prefWidth="190" prefHeight="37" onAction="#onEliminar"
-                style="-fx-background-color:#AF3C41;-fx-text-fill:white;" />
-        <Button text="Limpiar" layoutX="788" layoutY="364"
-                prefWidth="200" prefHeight="37" onAction="#onLimpiar" />
+        <VBox fx:id="boxRiego" spacing="8" visible="false" managed="false">
+            <children>
+                <Label text="Datos del riego" style="-fx-font-weight:bold;-fx-text-fill:#1F5130;" />
+                <HBox spacing="12">
+                    <children>
+                        <VBox spacing="4">
+                            <children>
+                                <Label text="Sistema de riego" />
+                                <ComboBox fx:id="cmbSistema" prefWidth="200" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="4">
+                            <children>
+                                <Label text="Sector" />
+                                <TextField fx:id="txtSector" prefWidth="200" promptText="Jardín frontal" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
 
-        <Label text="Solicitudes registradas" layoutX="28" layoutY="424"
-               style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:#1F5130;" />
-        <Label text="Selecciona una fila para cambiar su estado o eliminarla" layoutX="620" layoutY="428"
-               style="-fx-text-fill:#6B8F76;" />
-        <TableView fx:id="tblSolicitudes" layoutX="28" layoutY="458" prefWidth="960" prefHeight="250">
-            <columns>
-                <TableColumn fx:id="colCodigo" text="Código" prefWidth="110" />
-                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110" />
-                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="270" />
-                <TableColumn fx:id="colFecha" text="Fecha" prefWidth="130" />
-                <TableColumn fx:id="colEstado" text="Estado" prefWidth="150" />
-                <TableColumn fx:id="colValor" text="Valor" prefWidth="190" />
-            </columns>
-        </TableView>
-        <Label layoutX="28" layoutY="720" text="VerdeUrbano · Desarrollo Orientado a Objetos"
-               style="-fx-text-fill:#8AA08F;-fx-font-size:11px;" />
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <children>
+                <Button text="Cancelar" onAction="#onCancelar" />
+                <Button text="Guardar" onAction="#onGuardar" defaultButton="true"
+                        style="-fx-background-color:#2E7D46;-fx-text-fill:white;-fx-font-weight:bold;" />
+            </children>
+        </HBox>
     </children>
-</AnchorPane>
+</VBox>
+
