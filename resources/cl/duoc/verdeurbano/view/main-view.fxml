@@ -34,7 +34,7 @@
 
         <Label text="Valor calculado:" layoutX="28" layoutY="326"
                style="-fx-font-size:14px;-fx-text-fill:#1F5130;" />
-        <Label fx:id="lblValor" text="$0" layoutX="150" layoutY="320"
+        <Label fx:id="lblValor" text="\$0" layoutX="150" layoutY="320"
                style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#2E7D46;" />
 
         <Button text="Calcular valor" layoutX="28" layoutY="364"
