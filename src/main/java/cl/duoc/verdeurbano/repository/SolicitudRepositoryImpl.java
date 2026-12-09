@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/** Lógica de negocio; SQL y control R2 atómico viven en el DAO. */
 public final class SolicitudRepositoryImpl implements SolicitudRepository {
     public static final int MAX_SOLICITUDES_POR_SOLICITANTE = 5;
     private final SolicitudDAO dao;
@@ -57,7 +56,7 @@ public final class SolicitudRepositoryImpl implements SolicitudRepository {
         catch (SQLException e) { throw error(e); }
     }
 
-    // Sobrecarga: dos métodos con el mismo nombre pero distintos parámetros.
+  
     @Override
     public List<OrdenJardineria> buscar(String texto) throws RepositoryException {
         return buscar(texto, null);
