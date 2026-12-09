@@ -1,0 +1,75 @@
+/* ===== VerdeUrbano - hoja de estilos ===== */
+
+.root-verde {
+    -fx-background-color: #F4F9F4;
+    -fx-font-size: 13px;
+}
+
+.titulo {
+    -fx-text-fill: #1F5130;
+    -fx-font-weight: bold;
+    -fx-font-size: 23px;
+}
+
+.titulo-form {
+    -fx-text-fill: #1F5130;
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+}
+
+.subtitulo,
+.contador {
+    -fx-text-fill: #4F7A5C;
+}
+
+.seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F5130;
+}
+
+.btn-primario {
+    -fx-background-color: #2E7D46;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.btn-primario:hover {
+    -fx-background-color: #256A3B;
+}
+
+/* ===== Variante I2: estilos distintos según el estado ===== */
+
+.tabla-solicitudes .table-row-cell.estado-pendiente {
+    -fx-background-color: #FFF3C4;
+    -fx-text-fill: #6B5200;
+}
+
+.tabla-solicitudes .table-row-cell.estado-proceso {
+    -fx-background-color: #D6EAFB;
+    -fx-text-fill: #0B3C66;
+}
+
+.tabla-solicitudes .table-row-cell.estado-finalizada {
+    -fx-background-color: #DAF2DF;
+    -fx-text-fill: #1F5130;
+}
+
+.tabla-solicitudes .table-row-cell.estado-finalizada .text {
+    -fx-fill: #5C7A65;
+}
+
+.tabla-solicitudes .table-row-cell.estado-pendiente:selected {
+    -fx-background-color: #E3B72E;
+}
+
+.tabla-solicitudes .table-row-cell.estado-proceso:selected {
+    -fx-background-color: #5A9BD5;
+}
+
+.tabla-solicitudes .table-row-cell.estado-finalizada:selected {
+    -fx-background-color: #5FB574;
+}
+
+.tabla-solicitudes .table-row-cell:selected .text {
+    -fx-fill: black;
+}

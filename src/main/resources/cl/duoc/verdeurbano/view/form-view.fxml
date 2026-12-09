@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="590" prefHeight="680"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.verdeurbano.controller.FormularioController">
+  <stylesheets><URL value="@styles.css" /></stylesheets>
+  <content>
+    <VBox spacing="11" prefWidth="552" styleClass="root-verde">
+      <padding><Insets top="20" right="24" bottom="20" left="24" /></padding>
+      <children>
+        <Label fx:id="lblTitulo" text="Nueva solicitud" styleClass="titulo-form" />
+        <Label text="Caso 19 · Poda y Riego" styleClass="subtitulo" />
+        <GridPane hgap="12" vgap="7">
+          <columnConstraints>
+            <ColumnConstraints percentWidth="50" />
+            <ColumnConstraints percentWidth="50" />
+          </columnConstraints>
+          <children>
+            <Label text="Código (JAR-0001)" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtCodigo" promptText="JAR-0001"
+                       GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <Label text="Tipo de servicio" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1" />
+          </children>
+        </GridPane>
+
+        <Separator />
+        <Label text="Solicitante" styleClass="seccion" />
+        <Label text="Elige uno existente o marca la casilla para registrar uno nuevo." styleClass="subtitulo" wrapText="true" />
+        <ComboBox fx:id="cmbSolicitante" maxWidth="Infinity"
+                  promptText="Seleccionar solicitante existente" />
+        <CheckBox fx:id="chkNuevoSolicitante" text="Registrar solicitante nuevo" />
+        <GridPane hgap="8" vgap="6">
+          <columnConstraints>
+            <ColumnConstraints percentWidth="27" />
+            <ColumnConstraints percentWidth="35" />
+            <ColumnConstraints percentWidth="38" />
+          </columnConstraints>
+          <children>
+            <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtSolCodigo" promptText="ENT-0001"
+                       GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <Label text="Nombre" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <TextField fx:id="txtSolNombre" promptText="Nombre ficticio"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Correo" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField fx:id="txtSolCorreo" promptText="correo@ejemplo.cl"
+                       GridPane.columnIndex="2" GridPane.rowIndex="1" />
+          </children>
+        </GridPane>
+
+        <Separator />
+        <Label text="Descripción del servicio" />
+        <TextArea fx:id="txtDescripcion" prefRowCount="2" wrapText="true" />
+        <HBox spacing="12">
+          <children>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+              <children>
+                <Label text="Visitas (1 a 100)" />
+                <TextField fx:id="txtVisitas" promptText="2" />
+              </children>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+              <children>
+                <Label text="Estado" />
+                <ComboBox fx:id="cmbEstado" prefWidth="225" />
+              </children>
+            </VBox>
+          </children>
+        </HBox>
+        <Label text="Toda solicitud nueva comienza en Pendiente." styleClass="subtitulo" />
+
+        <VBox fx:id="boxPoda" spacing="8" visible="false" managed="false">
+          <children>
+            <Label text="Datos de poda" styleClass="seccion" />
+            <HBox spacing="12">
+              <children>
+                <VBox spacing="5">
+                  <children>
+                    <Label text="Plantas (1 a 500)" />
+                    <TextField fx:id="txtPlantas" prefWidth="225" promptText="10" />
+                  </children>
+                </VBox>
+                <VBox spacing="5">
+                  <children>
+                    <Label text="Altura" />
+                    <ComboBox fx:id="cmbAltura" prefWidth="225" />
+                  </children>
+                </VBox>
+              </children>
+            </HBox>
+          </children>
+        </VBox>
+        <VBox fx:id="boxRiego" spacing="8" visible="false" managed="false">
+          <children>
+            <Label text="Datos de riego" styleClass="seccion" />
+            <HBox spacing="12">
+              <children>
+                <VBox spacing="5">
+                  <children>
+                    <Label text="Sistema" />
+                    <ComboBox fx:id="cmbSistema" prefWidth="225" />
+                  </children>
+                </VBox>
+                <VBox spacing="5">
+                  <children>
+                    <Label text="Sector" />
+                    <ComboBox fx:id="cmbSector" prefWidth="225" />
+                  </children>
+                </VBox>
+              </children>
+            </HBox>
+          </children>
+        </VBox>
+        <Separator />
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+          <children>
+            <Button text="Cancelar" onAction="#onCancelar" />
+            <Button text="Guardar" onAction="#onGuardar" defaultButton="true" styleClass="btn-primario" />
+          </children>
+        </HBox>
+      </children>
+    </VBox>
+  </content>
+</ScrollPane>

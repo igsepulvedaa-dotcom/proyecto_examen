@@ -1,0 +1,16 @@
+digraph VerdeUrbano {
+  graph [label="VerdeUrbano · Caso 19 · MER normalizado", labelloc=t, fontsize=20, fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.6, ranksep=0.9];
+  node [shape=record, style="rounded,filled", fillcolor="#EFF8EE", color="#437F4A", fontname="DejaVu Sans", fontsize=12, penwidth=1.6];
+  edge [color="#598268", fontsize=10, arrowsize=0.75];
+  solicitante [label="{SOLICITANTE|PK codigo (ENT-0001)\lnombre\lcorreo\l}"];
+  estado [label="{ESTADO|PK id\lnombre\l}"];
+  solicitud [label="{SOLICITUD / ORDENJARDINERIA|PK codigo (JAR-0001)\ltipo\lFK solicitante_codigo\lFK estado_id\ldescripcion\lvisitas\l}", fillcolor="#D3EBD4"];
+  poda [label="{PODA|PK/FK solicitud_codigo\lplantas (1-500)\laltura (BAJA / ALTA)\l}"];
+  riego [label="{RIEGO|PK/FK solicitud_codigo\lsistema (Goteo / Aspersión)\lsector (Interior / Exterior)\l}"];
+  {rank=same; solicitante; estado;}
+  {rank=same; poda; riego;}
+  solicitante -> solicitud [label="1 : N"];
+  estado -> solicitud [label="1 : N"];
+  solicitud -> poda [label="1 : 0..1"];
+  solicitud -> riego [label="1 : 0..1"];
+}

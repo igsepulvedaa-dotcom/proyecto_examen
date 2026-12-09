@@ -1,0 +1,66 @@
+CREATE DATABASE IF NOT EXISTS verdeurbano CHARACTER SET utf8mb4;
+USE verdeurbano;
+
+DROP TABLE IF EXISTS poda;
+DROP TABLE IF EXISTS riego;
+DROP TABLE IF EXISTS solicitud;
+DROP TABLE IF EXISTS estado;
+DROP TABLE IF EXISTS solicitante;
+
+CREATE TABLE solicitante (
+  codigo VARCHAR(10)  PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  correo VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE estado (
+  id     TINYINT     PRIMARY KEY,
+  nombre VARCHAR(20) NOT NULL UNIQUE
+);
+
+CREATE TABLE solicitud (
+  codigo             VARCHAR(8)   PRIMARY KEY,           -- JAR-0001
+  tipo               ENUM('PODA','RIEGO') NOT NULL,
+  solicitante_codigo VARCHAR(10)  NOT NULL,
+  descripcion        VARCHAR(200) NOT NULL,
+  visitas            INT          NOT NULL CHECK (visitas > 0),
+  estado_id          TINYINT      NOT NULL DEFAULT 1,
+  FOREIGN KEY (solicitante_codigo) REFERENCES solicitante(codigo),
+  FOREIGN KEY (estado_id)          REFERENCES estado(id)
+);
+
+-- Especialización 1:1 (una fila por solicitud de ese tipo)
+CREATE TABLE poda (
+  solicitud_codigo VARCHAR(8) PRIMARY KEY,
+  plantas          INT        NOT NULL CHECK (plantas > 0),
+  altura           ENUM('BAJA','ALTA') NOT NULL,
+  FOREIGN KEY (solicitud_codigo) REFERENCES solicitud(codigo) ON DELETE CASCADE
+);
+
+CREATE TABLE riego (
+  solicitud_codigo VARCHAR(8)  PRIMARY KEY,
+  sistema          VARCHAR(30) NOT NULL,
+  sector           VARCHAR(60) NOT NULL,
+  FOREIGN KEY (solicitud_codigo) REFERENCES solicitud(codigo) ON DELETE CASCADE
+);
+
+INSERT INTO estado (id,nombre) VALUES (1,'PENDIENTE'),(2,'EN PROCESO'),(3,'FINALIZADA');
+
+INSERT INTO solicitante (codigo,nombre,correo) VALUES
+('SOL-001','María González','maria.gonzalez@correo.cl'),
+('SOL-002','Jorge Contreras','jcontreras@correo.cl'),
+('SOL-003','Comunidad Los Aromos','admin@losaromos.cl');
+
+INSERT INTO solicitud (codigo,tipo,solicitante_codigo,descripcion,visitas,estado_id) VALUES
+('JAR-0001','PODA','SOL-001','Poda de formación de árboles del antejardín',2,1),
+('JAR-0002','PODA','SOL-002','Poda de eucaliptos del patio trasero',1,2),
+('JAR-0003','RIEGO','SOL-003','Mantención del riego de áreas comunes',4,2),
+('JAR-0004','RIEGO','SOL-001','Instalación de riego en jardín frontal',1,3);
+
+INSERT INTO poda (solicitud_codigo,plantas,altura) VALUES
+('JAR-0001',3,'BAJA'),
+('JAR-0002',2,'ALTA');
+
+INSERT INTO riego (solicitud_codigo,sistema,sector) VALUES
+('JAR-0003','Aspersión','Áreas comunes'),
+('JAR-0004','Goteo','Jardín frontal');

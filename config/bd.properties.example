@@ -1,0 +1,5 @@
+# Copia este archivo como config/bd.properties (no lo subas a GitHub).
+# La base de prueba nueva evita borrar datos de la versión anterior.
+url=jdbc:mysql://127.0.0.1:3306/verdeurbano_caso19
+user=root
+password=

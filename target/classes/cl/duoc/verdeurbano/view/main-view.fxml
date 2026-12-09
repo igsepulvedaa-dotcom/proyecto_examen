@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="12" prefWidth="1100.0" prefHeight="640.0" styleClass="root-verde"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.verdeurbano.controller.MainController">
+    <stylesheets>
+        <URL value="@styles.css" />
+    </stylesheets>
+    <padding>
+        <Insets top="18" right="24" bottom="18" left="24" />
+    </padding>
+    <children>
+        <Label text="VerdeUrbano | Solicitudes de jardinería" styleClass="titulo" />
+        <Label text="Poda y Riego · Búsqueda en tiempo real" styleClass="subtitulo" />
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <children>
+                <TextField fx:id="txtBuscar" HBox.hgrow="ALWAYS"
+                           promptText="Buscar por código, solicitante, correo, descripción, tipo o estado..." />
+                <Button text="Nueva solicitud" onAction="#onNueva" styleClass="btn-primario" />
+                <Button text="Editar" onAction="#onEditar" />
+                <Button text="Ver resumen" onAction="#onResumen" />
+                <Button text="Eliminar" onAction="#onEliminar" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblSolicitudes" VBox.vgrow="ALWAYS" styleClass="tabla-solicitudes">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="75" />
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="60" />
+                <TableColumn fx:id="colSolicitante" text="Solicitante" prefWidth="150" />
+                <TableColumn fx:id="colCorreo" text="Correo" prefWidth="170" />
+                <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="210" />
+                <TableColumn fx:id="colVisitas" text="Visitas" prefWidth="50" />
+                <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="160" />
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="95" />
+                <TableColumn fx:id="colValor" text="Valor" prefWidth="90" />
+            </columns>
+        </TableView>
+        <Label fx:id="lblTotal" styleClass="contador" />
+    </children>
+</VBox>
