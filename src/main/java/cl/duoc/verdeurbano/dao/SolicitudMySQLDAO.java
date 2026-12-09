@@ -6,7 +6,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Implementación JDBC. Toda operación usa PreparedStatement y cierra sus recursos. */
+
 public final class SolicitudMySQLDAO implements SolicitudDAO {
 
     private static final String SELECT_BASE =
@@ -95,7 +95,7 @@ public final class SolicitudMySQLDAO implements SolicitudDAO {
         try (Connection c = MyConnection.getConnection()) {
             c.setAutoCommit(false);
             try {
-                // Se bloquea la orden para que no cambie ni se elimine mientras se edita.
+             
                 try (PreparedStatement ps = c.prepareStatement(
                         "SELECT tipo FROM solicitud WHERE codigo=? FOR UPDATE")) {
                     ps.setString(1, orden.getCodigo());
@@ -109,7 +109,7 @@ public final class SolicitudMySQLDAO implements SolicitudDAO {
                     }
                 }
                 verificarSolicitante(c, orden.getSolicitante(), solicitanteNuevo);
-                // Excluye la solicitud que ya existe cuando se cambia de solicitante.
+               
                 validarMaximoCinco(c, orden.getSolicitante().getCodigo(), orden.getCodigo());
                 try (PreparedStatement ps = c.prepareStatement(sql)) {
                     ps.setString(1, orden.getSolicitante().getCodigo());
@@ -117,7 +117,7 @@ public final class SolicitudMySQLDAO implements SolicitudDAO {
                     ps.setInt(3, orden.getVisitas());
                     ps.setString(4, orden.getEstado());
                     ps.setString(5, orden.getCodigo());
-                    ps.executeUpdate(); // 0 cambios también es válido si el contenido no varió.
+                    ps.executeUpdate(); 
                 }
                 actualizarDetalle(c, orden);
                 c.commit();
@@ -193,7 +193,7 @@ public final class SolicitudMySQLDAO implements SolicitudDAO {
                 ps.executeUpdate();
             }
         }
-        // Bloquear la fila del solicitante serializa los registros concurrentes (R2).
+      
         try (PreparedStatement ps = c.prepareStatement(
                 "SELECT codigo FROM solicitante WHERE codigo=? FOR UPDATE")) {
             ps.setString(1, sol.getCodigo());
