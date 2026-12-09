@@ -1,13 +1,13 @@
 package cl.duoc.verdeurbano.model;
 
-/** Riego: visitas × (tarifa del sistema + recargo por sector). */
+
 public final class Riego extends OrdenJardineria {
     public static final int TARIFA_GOTEO = 2000;
     public static final int TARIFA_ASPERSION = 3500;
     public static final int RECARGO_EXTERIOR = 500;
 
-    private final String sistema; // Goteo / Aspersión
-    private final String sector;  // Interior / Exterior
+    private final String sistema; 
+    private final String sector;  
 
     public Riego(String codigo, Solicitante solicitante, String descripcion,
                  int visitas, String sistema, String sector) {
