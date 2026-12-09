@@ -2,7 +2,7 @@ package cl.duoc.verdeurbano.model;
 
 import java.util.Objects;
 
-/** Una persona o entidad ficticia que solicita servicios de jardinería. */
+
 public final class Solicitante {
     private final String codigo;
     private final String nombre;
