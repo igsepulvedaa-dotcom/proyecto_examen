@@ -10,7 +10,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-/** Arranque: el Repository se comparte entre las dos ventanas. */
+
 public final class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
