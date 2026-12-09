@@ -2,7 +2,7 @@ package cl.duoc.verdeurbano;
 
 import cl.duoc.verdeurbano.model.*;
 
-/** Pruebas del modelo sin necesitar una base de datos. */
+
 public class PruebaModelo {
     public static void main(String[] args) {
         Solicitante sol = new Solicitante("ENT-0001", "Persona Ejemplo", "persona@ejemplo.cl");
