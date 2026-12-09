@@ -2,7 +2,6 @@ package cl.duoc.verdeurbano.model;
 
 import java.util.Locale;
 
-/** Poda: visitas × plantas × $50 (baja) o $150 (alta). */
 public final class Poda extends OrdenJardineria {
     public static final int TARIFA_BAJA = 50;
     public static final int TARIFA_ALTA = 150;
