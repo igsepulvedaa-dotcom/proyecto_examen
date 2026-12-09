@@ -12,7 +12,7 @@ import javafx.stage.Stage;
 import java.util.List;
 import java.util.Objects;
 
-/** Registro y edición; permite un solicitante existente o uno nuevo. */
+
 public final class FormularioController {
     @FXML private Label lblTitulo;
     @FXML private TextField txtCodigo, txtSolCodigo, txtSolNombre, txtSolCorreo,
@@ -37,7 +37,7 @@ public final class FormularioController {
                 OrdenJardineria.PENDIENTE, OrdenJardineria.EN_PROCESO,
                 OrdenJardineria.FINALIZADA));
         cmbEstado.setValue(OrdenJardineria.PENDIENTE);
-        cmbEstado.setDisable(true); // Solo se modifica cuando se edita.
+        cmbEstado.setDisable(true); 
         cmbTipo.valueProperty().addListener((o, antes, tipo) -> mostrarCampos(tipo));
         cmbSolicitante.valueProperty().addListener((o, antes, elegido) -> {
             if (!chkNuevoSolicitante.isSelected()) mostrarSolicitante(elegido);
@@ -80,9 +80,9 @@ public final class FormularioController {
         edicion = true;
         lblTitulo.setText("Editar solicitud " + actual.getCodigo());
         txtCodigo.setText(actual.getCodigo());
-        txtCodigo.setDisable(true);             // Código inmutable.
+        txtCodigo.setDisable(true);            
         cmbTipo.setValue(actual.getTipo());
-        cmbTipo.setDisable(true);               // No se cambia Poda por Riego.
+        cmbTipo.setDisable(true);               
         cmbEstado.setDisable(false);
         cmbEstado.setValue(actual.getEstado());
 
