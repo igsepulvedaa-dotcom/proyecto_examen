@@ -19,7 +19,7 @@ import java.io.IOException;
 import java.util.Locale;
 import java.util.Objects;
 
-/** Controlador de la ventana principal: solo se comunica con Repository. */
+
 public final class MainController {
     private static final String[] CLASES_ESTADO = {
             "estado-pendiente", "estado-proceso", "estado-finalizada"
@@ -56,7 +56,7 @@ public final class MainController {
             actualizarTotal();
         });
 
-        // I2: aplicar CSS distinto a cada estado; doble clic para editar.
+        
         tblSolicitudes.setRowFactory(tabla -> {
             TableRow<OrdenJardineria> fila = new TableRow<>() {
                 @Override
@@ -74,7 +74,7 @@ public final class MainController {
         actualizarTotal();
     }
 
-    /** Se inyecta después de FXMLLoader.load(), desde App. */
+ 
     public void setRepository(SolicitudRepository repo) {
         this.repo = Objects.requireNonNull(repo);
         cargar();
