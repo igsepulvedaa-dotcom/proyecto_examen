@@ -8,7 +8,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/** Credenciales externas: nunca escribir contraseñas en el código fuente. */
+
 public final class MyConnection {
     private static final Properties CONFIG = new Properties();
 
@@ -28,7 +28,7 @@ public final class MyConnection {
     private MyConnection() { }
 
     private static InputStream abrirConfiguracion() throws IOException {
-        // Funciona aunque IntelliJ se abra en la carpeta externa o en VerdeUrbano.
+      
         Path[] candidatos = {
                 Path.of("config", "bd.properties"),
                 Path.of("VerdeUrbano", "config", "bd.properties"),
@@ -44,7 +44,7 @@ public final class MyConnection {
                 return Files.newInputStream(p);
             }
         }
-        // Alternativa para ejecutar desde el classpath si se eligió copiar a resources/config.
+      
         InputStream recurso = MyConnection.class.getResourceAsStream("/config/bd.properties");
         if (recurso != null) return recurso;
         throw new FileNotFoundException("No existe config/bd.properties. Carpeta actual: "
