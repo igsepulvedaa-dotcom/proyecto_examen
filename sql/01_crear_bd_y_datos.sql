@@ -1,7 +1,5 @@
 -- CASO 19 - VERDEURBANO (R2 / I2)
--- Instalación NO destructiva en una base NUEVA llamada verdeurbano_caso19.
--- No elimina ni modifica la base antigua llamada verdeurbano.
--- Se puede ejecutar dos veces: INSERT IGNORE evita duplicar los datos de ejemplo.
+
 CREATE DATABASE IF NOT EXISTS verdeurbano_caso19 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE verdeurbano_caso19;
 
@@ -48,13 +46,12 @@ CREATE TABLE IF NOT EXISTS riego (
 INSERT IGNORE INTO estado (id,nombre) VALUES
     (1,'PENDIENTE'), (2,'EN PROCESO'), (3,'FINALIZADA');
 
--- Todos los datos son ficticios.
 INSERT IGNORE INTO solicitante (codigo,nombre,correo) VALUES
     ('ENT-0001','María Jardines','maria@ejemplo.cl'),
     ('ENT-0002','Pedro Flores','pedro@ejemplo.cl'),
     ('ENT-0003','Comunidad Verde','contacto@ejemplo.cl');
 
--- Los estados 2 y 3 representan solicitudes que fueron actualizadas previamente.
+
 INSERT IGNORE INTO solicitud (codigo,tipo,solicitante_codigo,descripcion,visitas,estado_id) VALUES
     ('JAR-0001','PODA','ENT-0001','Poda de diez plantas altas',2,1),
     ('JAR-0002','RIEGO','ENT-0002','Riego por aspersión en exterior',3,1),
