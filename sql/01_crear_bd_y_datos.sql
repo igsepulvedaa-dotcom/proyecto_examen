@@ -1,4 +1,4 @@
--- CASO 19 - VERDEURBANO (R2 / I2)
+
 
 CREATE DATABASE IF NOT EXISTS verdeurbano_caso19 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE verdeurbano_caso19;
