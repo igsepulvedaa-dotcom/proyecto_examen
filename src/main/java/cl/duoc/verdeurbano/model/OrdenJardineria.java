@@ -2,13 +2,13 @@ package cl.duoc.verdeurbano.model;
 
 import java.util.Objects;
 
-/** Clase padre abstracta: características comunes de Poda y Riego. */
+
 public abstract class OrdenJardineria implements Resumible {
     public static final String PENDIENTE = "PENDIENTE";
     public static final String EN_PROCESO = "EN PROCESO";
     public static final String FINALIZADA = "FINALIZADA";
 
-    private final String codigo;       // No se permite editar después del registro.
+    private final String codigo;       
     private final Solicitante solicitante;
     private final String descripcion;
     private final int visitas;
